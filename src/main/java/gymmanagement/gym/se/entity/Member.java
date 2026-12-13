@@ -16,14 +16,13 @@ public class Member {
 
     private String email;
 
-    // Many-to-Many relationship with WorkoutClass
+    
     @ManyToMany(mappedBy = "members")
     private Set<WorkoutClass> workoutClasses = new HashSet<>();
 
     public Member() {
     }
 
-    // Getters and Setters
 
     public int getId() {
         return id;
