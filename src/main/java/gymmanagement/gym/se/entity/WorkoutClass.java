@@ -27,7 +27,6 @@ public class WorkoutClass {
     @JoinColumn(name = "instructor_id")
     private Instructor instructor;
 
-    // Many-to-Many relationship with Member
     @ManyToMany
     @JoinTable(
             name = "booking",
@@ -39,7 +38,6 @@ public class WorkoutClass {
     public WorkoutClass() {
     }
 
-    // Getters and Setters
 
     public int getId() {
         return id;
@@ -97,14 +95,12 @@ public class WorkoutClass {
         this.members = members;
     }
 
-    // Add member to workout class
     public void addMember(Member member) {
         if (members.add(member)) {
             member.getWorkoutClasses().add(this);
         }
     }
 
-    // Remove member from workout class
     public void removeMember(Member member) {
         if (members.remove(member)) {
             member.getWorkoutClasses().remove(this);
