@@ -11,6 +11,7 @@
 
         <class>gymmanagement.gym.se.entity.Instructor</class>
         <class>gymmanagement.gym.se.entity.WorkoutClass</class>
+        <class>gymmanagement.gym.se.entity.Member</class>
 
         <properties>
 

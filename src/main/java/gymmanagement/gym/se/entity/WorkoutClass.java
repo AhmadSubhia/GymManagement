@@ -1,8 +1,9 @@
-
 package gymmanagement.gym.se.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalTime;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "workout_class")
@@ -25,6 +26,15 @@ public class WorkoutClass {
     @ManyToOne
     @JoinColumn(name = "instructor_id")
     private Instructor instructor;
+
+    // Many-to-Many relationship with Member
+    @ManyToMany
+    @JoinTable(
+            name = "booking",
+            joinColumns = @JoinColumn(name = "workout_class_id"),
+            inverseJoinColumns = @JoinColumn(name = "member_id")
+    )
+    private Set<Member> members = new HashSet<>();
 
     public WorkoutClass() {
     }
@@ -77,5 +87,27 @@ public class WorkoutClass {
 
     public void setInstructor(Instructor instructor) {
         this.instructor = instructor;
+    }
+
+    public Set<Member> getMembers() {
+        return members;
+    }
+
+    public void setMembers(Set<Member> members) {
+        this.members = members;
+    }
+
+    // Add member to workout class
+    public void addMember(Member member) {
+        if (members.add(member)) {
+            member.getWorkoutClasses().add(this);
+        }
+    }
+
+    // Remove member from workout class
+    public void removeMember(Member member) {
+        if (members.remove(member)) {
+            member.getWorkoutClasses().remove(this);
+        }
     }
 }
